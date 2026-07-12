@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Panel – TrafficBoost</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     LOGIN SCREEN
+═══════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">Traffic<span style="color:#fff">Boost</span></div>
+    <p class="login-subtitle">Admin Panel — Enter your password to continue</p>
+
+    <div class="login-error" id="login-error"></div>
+
+    <form id="login-form" aria-label="Admin login">
+      <label class="login-label" for="login-password">Password</label>
+      <input type="password" id="login-password" class="login-input" placeholder="Enter admin password" required autocomplete="current-password" />
+      <button type="submit" class="login-btn" id="login-btn">🔐 Login to Admin</button>
+    </form>
+
+    <p class="login-hint">Default password: <span>admin123</span></p>
+    <p style="text-align:center;margin-top:16px;font-size:13px"><a href="index.html" style="color:var(--admin-muted)">← Back to Website</a></p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     ADMIN APP
+═══════════════════════════════════════════ -->
+<div id="admin-app">
+  <div class="admin-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="admin-sidebar" role="navigation" aria-label="Admin sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-text">Traffic<span>Boost</span></div>
+        <div class="sidebar-role">⚡ Admin Panel</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-label">Main</div>
+        <button class="sidebar-link" data-section="section-dashboard" id="nav-dashboard">
+          <span class="icon">🏠</span> Dashboard
+        </button>
+        <button class="sidebar-link" data-section="section-posts" id="nav-posts">
+          <span class="icon">📝</span> All Posts
+          <span class="badge-count" id="posts-badge">0</span>
+        </button>
+        <button class="sidebar-link" data-section="section-new-post" id="nav-new-post" onclick="showNewPostForm()">
+          <span class="icon">✍️</span> New Post
+        </button>
+
+        <div class="sidebar-section-label">Audience</div>
+        <button class="sidebar-link" data-section="section-subscribers">
+          <span class="icon">📬</span> Subscribers
+          <span class="badge-count" id="subs-badge">0</span>
+        </button>
+
+        <div class="sidebar-section-label">System</div>
+        <button class="sidebar-link" data-section="section-settings">
+          <span class="icon">⚙️</span> Settings
+        </button>
+        <a href="index.html" target="_blank" class="sidebar-link" style="text-decoration:none">
+          <span class="icon">🌐</span> View Website
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">A</div>
+          <div>
+            <div class="sidebar-user-name">Admin</div>
+            <div class="sidebar-user-role">TrafficBoost</div>
+          </div>
+        </div>
+        <button id="logout-btn" class="sidebar-link" style="margin-top:8px;width:100%;color:var(--admin-red)">
+          <span class="icon">🚪</span> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="admin-main">
+      <!-- Top Bar -->
+      <div class="admin-topbar">
+        <div class="topbar-title">Dashboard</div>
+        <div class="topbar-actions">
+          <button class="topbar-btn topbar-btn-ghost" onclick="setSection('section-posts')">📋 Posts</button>
+          <button class="topbar-btn topbar-btn-primary" id="new-post-btn" onclick="showNewPostForm()">✍️ New Post</button>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────
+           DASHBOARD SECTION
+      ───────────────────────────────── -->
+      <section id="section-dashboard" class="admin-section">
+        <div class="admin-page">
+          <!-- Stats -->
+          <div class="stats-grid">
+            <div class="stat-card green">
+              <div class="stat-card-icon">📝</div>
+              <div class="stat-card-value" id="stat-posts">0</div>
+              <div class="stat-card-label">Total Posts</div>
+              <div class="stat-card-change up">↑ All time</div>
+            </div>
+            <div class="stat-card blue">
+              <div class="stat-card-icon">📬</div>
+              <div class="stat-card-value" id="stat-subs">0</div>
+              <div class="stat-card-label">Subscribers</div>
+              <div class="stat-card-change up">↑ Growing</div>
+            </div>
+            <div class="stat-card orange">
+              <div class="stat-card-icon">🏷️</div>
+              <div class="stat-card-value" id="stat-cats">0</div>
+              <div class="stat-card-label">Categories</div>
+              <div class="stat-card-change" style="color:var(--admin-muted)">SEO, Traffic & more</div>
+            </div>
+            <div class="stat-card red">
+              <div class="stat-card-icon">⭐</div>
+              <div class="stat-card-value" id="stat-featured">0</div>
+              <div class="stat-card-label">Featured Posts</div>
+              <div class="stat-card-change up">↑ Highlighted</div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div style="margin-bottom:12px">
+            <h3 style="font-size:15px;color:var(--admin-text);margin-bottom:16px">Quick Actions</h3>
+            <div class="quick-actions">
+              <button class="quick-action-btn" data-section="section-new-post" onclick="showNewPostForm()">
+                <span class="icon">✍️</span>
+                <span>Write New Post</span>
+              </button>
+              <button class="quick-action-btn" data-section="section-posts">
+                <span class="icon">📋</span>
+                <span>Manage Posts</span>
+              </button>
+              <button class="quick-action-btn" data-section="section-subscribers">
+                <span class="icon">📬</span>
+                <span>View Subscribers</span>
+              </button>
+              <button class="quick-action-btn" data-section="section-settings">
+                <span class="icon">⚙️</span>
+                <span>Settings</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Recent Posts Table -->
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <span class="admin-card-title">📋 Recent Posts</span>
+              <button class="topbar-btn topbar-btn-ghost" onclick="setSection('section-posts')">View All</button>
+            </div>
+            <table class="posts-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="recent-posts-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────────
+           ALL POSTS SECTION
+      ───────────────────────────────── -->
+      <section id="section-posts" class="admin-section">
+        <div class="admin-page">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+            <div>
+              <h2 style="font-size:20px;color:var(--admin-text);margin-bottom:4px">All Posts</h2>
+              <p style="font-size:13px;color:var(--admin-muted)"><span id="posts-count">0</span> posts total</p>
+            </div>
+            <button class="topbar-btn topbar-btn-primary" id="new-post-btn-2" onclick="showNewPostForm()">✍️ New Post</button>
+          </div>
+
+          <div class="admin-card">
+            <table class="posts-table">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Date</th>
+                  <th>Author</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="posts-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────────
+           NEW / EDIT POST SECTION
+      ───────────────────────────────── -->
+      <section id="section-new-post" class="admin-section">
+        <div class="admin-page">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+            <h2 id="post-form-title" style="font-size:20px;color:var(--admin-text)">✍️ Create New Post</h2>
+            <button class="topbar-btn topbar-btn-ghost" id="post-cancel-btn">← Cancel</button>
+          </div>
+
+          <form id="post-form" aria-label="Post form">
+            <div class="admin-form">
+              <!-- Main Content -->
+              <div>
+                <div class="form-section" style="margin-bottom:20px">
+                  <div class="form-section-header">📝 Post Content</div>
+                  <div class="form-section-body">
+                    <div class="admin-form-group">
+                      <label class="admin-label" for="post-title">Post Title *</label>
+                      <input type="text" id="post-title" class="admin-input" placeholder="Enter a compelling post title..." required />
+                      <p class="admin-hint">Slug: <span id="post-slug-preview" style="color:var(--admin-primary-l)">your-post-title</span></p>
+                    </div>
+
+                    <div class="admin-form-group">
+                      <label class="admin-label" for="post-excerpt">Excerpt / Summary *</label>
+                      <textarea id="post-excerpt" class="admin-textarea" placeholder="Write a brief 1-2 sentence summary of the post..." required style="min-height:100px"></textarea>
+                      <p class="admin-hint">Shown on blog listing page and search results.</p>
+                    </div>
+
+                    <div class="admin-form-group">
+                      <label class="admin-label" for="post-content">Post Content * <span style="font-size:11px;color:var(--admin-muted);font-weight:400">(HTML supported)</span></label>
+                      <textarea id="post-content" class="admin-textarea content-editor" placeholder="Write your post content here. You can use HTML tags like &lt;h2&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;li&gt;, &lt;strong&gt;, &lt;em&gt;..." required></textarea>
+                      <p class="admin-hint">Supports HTML. Example: &lt;h2&gt;Section Title&lt;/h2&gt; &lt;p&gt;Paragraph text&lt;/p&gt;</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sidebar Options -->
+              <div>
+                <!-- Publish -->
+                <div class="form-section" style="margin-bottom:16px">
+                  <div class="form-section-header">🚀 Publish</div>
+                  <div class="form-section-body">
+                    <button type="submit" class="admin-submit-btn" id="post-submit-btn">Publish Post 🚀</button>
+                    <button type="button" class="admin-cancel-btn" id="post-cancel-btn-2" onclick="editingPostId=null;clearPostForm();setSection('section-posts')">Cancel</button>
+                  </div>
+                </div>
+
+                <!-- Post Details -->
+                <div class="form-section" style="margin-bottom:16px">
+                  <div class="form-section-header">📋 Post Details</div>
+                  <div class="form-section-body">
+                    <div class="admin-form-group">
+                      <label class="admin-label" for="post-category">Category</label>
+                      <select id="post-category" class="admin-select">
+                        <option value="SEO">🔍 SEO</option>
+                        <option value="Traffic">📈 Traffic</option>
+                        <option value="WordPress">⚙️ WordPress</option>
+                        <option value="AdSense">💰 AdSense</option>
+                        <option value="Social">📱 Social Media</option>
+                        <option value="General">📝 General</option>
+                      </select>
+                    </div>
+                    <div class="admin-form-group">
+                      <label class="admin-label" for="post-author">Author Name</label>
+                      <input type="text" id="post-author" class="admin-input" placeholder="TrafficBoost" />
+                    </div>
+                    <div class="admin-form-group">
+                      <label class="admin-label" for="post-date">Publish Date</label>
+                      <input type="text" id="post-date" class="admin-input" placeholder="July 11, 2026" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Options -->
+                <div class="form-section">
+                  <div class="form-section-header">⚙️ Options</div>
+                  <div class="form-section-body">
+                    <div class="toggle-row">
+                      <span class="toggle-label">⭐ Featured Post</span>
+                      <label class="toggle">
+                        <input type="checkbox" id="post-featured" />
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────────
+           SUBSCRIBERS SECTION
+      ───────────────────────────────── -->
+      <section id="section-subscribers" class="admin-section">
+        <div class="admin-page">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+            <div>
+              <h2 style="font-size:20px;color:var(--admin-text);margin-bottom:4px">Subscribers</h2>
+              <p style="font-size:13px;color:var(--admin-muted)"><span id="subs-count">0</span> email subscribers</p>
+            </div>
+            <button class="topbar-btn topbar-btn-primary" id="export-subs-btn">📥 Export CSV</button>
+          </div>
+
+          <div class="admin-card">
+            <div class="admin-card-header">
+              <span class="admin-card-title">📬 All Subscribers</span>
+            </div>
+            <div id="subscribers-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────────
+           SETTINGS SECTION
+      ───────────────────────────────── -->
+      <section id="section-settings" class="admin-section">
+        <div class="admin-page" style="max-width:640px">
+          <h2 style="font-size:20px;color:var(--admin-text);margin-bottom:24px">⚙️ Settings</h2>
+
+          <form id="settings-form" aria-label="Settings form">
+            <div class="form-section" style="margin-bottom:20px">
+              <div class="form-section-header">🔐 Change Password</div>
+              <div class="form-section-body">
+                <div class="admin-form-group">
+                  <label class="admin-label" for="new-password">New Password</label>
+                  <input type="password" id="new-password" class="admin-input" placeholder="Enter new password (min 6 chars)" autocomplete="new-password" />
+                </div>
+                <div class="admin-form-group">
+                  <label class="admin-label" for="confirm-password">Confirm Password</label>
+                  <input type="password" id="confirm-password" class="admin-input" placeholder="Re-enter new password" autocomplete="new-password" />
+                </div>
+                <p class="admin-hint">Leave blank to keep the current password.</p>
+              </div>
+            </div>
+
+            <div class="form-section" style="margin-bottom:20px">
+              <div class="form-section-header">🌐 Site Info</div>
+              <div class="form-section-body">
+                <div class="admin-form-group">
+                  <label class="admin-label" for="site-name">Site Name</label>
+                  <input type="text" id="site-name" class="admin-input" placeholder="TrafficBoost" value="TrafficBoost" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section" style="margin-bottom:20px">
+              <div class="form-section-header">⚠️ Danger Zone</div>
+              <div class="form-section-body">
+                <p style="font-size:14px;color:var(--admin-muted);margin-bottom:16px">These actions cannot be undone. Proceed with caution.</p>
+                <button type="button" class="topbar-btn topbar-btn-danger" id="reset-posts-btn" style="padding:10px 20px;font-size:14px">
+                  ♻️ Reset All Posts to Default
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="admin-submit-btn">💾 Save Settings</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     DELETE CONFIRMATION MODAL
+═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="delete-modal" role="dialog" aria-label="Confirm delete">
+  <div class="modal-box">
+    <h3>🗑️ Delete Post?</h3>
+    <p>Are you sure you want to delete "<strong id="delete-post-title"></strong>"? This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="topbar-btn topbar-btn-ghost" id="delete-cancel-btn">Cancel</button>
+      <button class="topbar-btn" id="delete-confirm-btn" style="background:var(--admin-red);color:#fff;border-color:var(--admin-red)">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
